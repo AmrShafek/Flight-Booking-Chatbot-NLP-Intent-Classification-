@@ -2,7 +2,7 @@ import os
 import pickle
 
 import numpy as np
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
@@ -18,7 +18,7 @@ _label_encoder = pickle.loads(LABEL_ENCODER_PATH.read_bytes())
 
 @app.route("/", methods=["GET"])
 def home():
-    return "ATIS Intent Classification API"
+    return render_template("index.html")
 
 
 @app.route("/health", methods=["GET"])

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight intent classifier | ATIS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='classifier.css') }}">
+  <script defer src="{{ url_for('static', filename='classifier.js') }}"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="intro">
+        <span class="brand"><i aria-hidden="true"></i> ATIS</span>
+        <h1>Flight intent<br>classifier<span>.</span></h1>
+        <p>Ask an air travel question to see its predicted intent and confidence score.</p>
+      </div>
+      <div class="sky" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="flight"><i class="trail"></i><i class="plane"></i></div>
+      </div>
+    </header>
+    <div class="ticket">
+      <form id="classifier" action="{{ url_for('predict') }}" method="post">
+        <label for="question">Your travel question</label>
+        <textarea id="question" name="text" required rows="3"
+          placeholder="Show me flights from Boston to Denver"></textarea>
+        <button type="submit">Classify question <span aria-hidden="true">↗</span></button>
+      </form>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p id="message" hidden></p>
+        <section id="result" hidden>
+          <h2>Classification result</h2>
+          <dl>
+            <div><dt>Predicted intent</dt><dd id="intent"></dd></div>
+            <div><dt>Confidence</dt><dd id="confidence"></dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

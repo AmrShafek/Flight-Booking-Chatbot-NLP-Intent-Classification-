@@ -12,7 +12,8 @@ class TestHome:
     def test_get_home(self, client):
         resp = client.get("/")
         assert resp.status_code == 200
-        assert b"ATIS Intent Classification API" in resp.data
+        assert b'<form id="classifier" action="/predict"' in resp.data
+        assert b'id="question"' in resp.data
 
 
 class TestHealth:
