@@ -48,6 +48,9 @@ python -m src.train
 python -m app.main
 ```
 
+Open http://127.0.0.1:5000/ and enter an English airline question to see
+the predicted intent and confidence percentage.
+
 ## Run (production)
 
 ```bash
